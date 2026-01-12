@@ -10,22 +10,17 @@ export class AuthService {
   private authServiceUrl: string;
 
   constructor(private configService: ConfigService) {
-    this.authServiceUrl =
-      this.configService.get<string>('AUTH_SERVICE_URL') ||
-      'http://localhost:3001';
+    this.authServiceUrl = this.configService.get<string>('AUTH_SERVICE_URL') || 'http://localhost:3001';
   }
 
   async signup(signupDto: SignupDto) {
     try {
-      const response = await axios.post(
-        `${this.authServiceUrl}/api/v1/user/auth/email-signup`,
-        {
-          email: signupDto.email,
-          password: signupDto.password,
-          role: signupDto.role, // role code like "USER"
-        },
-      );
-      
+      const response = await axios.post(`${this.authServiceUrl}/api/v1/user/auth/email-signup`, {
+        email: signupDto.email,
+        password: signupDto.password,
+        role: signupDto.role, // role code like "USER"
+      });
+
       return response.data;
     } catch (error) {
       throw new HttpException(
@@ -37,13 +32,10 @@ export class AuthService {
 
   async verifyEmail(verifyEmailDto: VerifyEmailDto) {
     try {
-      const response = await axios.post(
-        `${this.authServiceUrl}/api/v1/user/auth/email-verification`,
-        {
-          email: verifyEmailDto.email,
-          authCode: verifyEmailDto.authCode,
-        },
-      );
+      const response = await axios.post(`${this.authServiceUrl}/api/v1/user/auth/email-verification`, {
+        email: verifyEmailDto.email,
+        authCode: verifyEmailDto.authCode,
+      });
       return response.data;
     } catch (error) {
       throw new HttpException(
@@ -55,13 +47,10 @@ export class AuthService {
 
   async signin(signinDto: SigninDto) {
     try {
-      const response = await axios.post(
-        `${this.authServiceUrl}/api/v1/user/auth/email-signin`,
-        {
-          email: signinDto.email,
-          password: signinDto.password,
-        },
-      );
+      const response = await axios.post(`${this.authServiceUrl}/api/v1/user/auth/email-signin`, {
+        email: signinDto.email,
+        password: signinDto.password,
+      });
       return response.data;
     } catch (error) {
       throw new HttpException(
@@ -73,15 +62,12 @@ export class AuthService {
 
   async verifyToken(token: string) {
     try {
-      const response = await axios.get(
-        `${this.authServiceUrl}/api/v1/user/profile/self`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+      const response = await axios.get(`${this.authServiceUrl}/api/v1/user/profile/self`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
         },
-      );
-      
+      });
+
       // Return the user data from result
       return response.data.result;
     } catch (error) {

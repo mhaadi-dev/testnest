@@ -1,9 +1,4 @@
-import {
-  Injectable,
-  NestInterceptor,
-  ExecutionContext,
-  CallHandler,
-} from '@nestjs/common';
+import { Injectable, NestInterceptor, ExecutionContext, CallHandler } from '@nestjs/common';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -27,13 +22,8 @@ export interface SingleResponse<T> {
 }
 
 @Injectable()
-export class TransformInterceptor<T>
-  implements NestInterceptor<T, SingleResponse<T> | PaginatedResponse<T>>
-{
-  intercept(
-    context: ExecutionContext,
-    next: CallHandler,
-  ): Observable<SingleResponse<T> | PaginatedResponse<T>> {
+export class TransformInterceptor<T> implements NestInterceptor<T, SingleResponse<T> | PaginatedResponse<T>> {
+  intercept(context: ExecutionContext, next: CallHandler): Observable<SingleResponse<T> | PaginatedResponse<T>> {
     return next.handle().pipe(
       map((data) => {
         const transformedData = this.transformIds(data);

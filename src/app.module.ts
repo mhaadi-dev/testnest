@@ -6,6 +6,7 @@ import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 import { BlogModule } from './blog/blog.module';
 import { CommentModule } from './comment/comment.module';
+import { LoggerModule } from './common';
 
 @Module({
   imports: [
@@ -13,6 +14,7 @@ import { CommentModule } from './comment/comment.module';
       isGlobal: true,
     }),
     MongooseModule.forRoot(process.env.MONGODB_URI || 'mongodb://localhost:27017/nestjs-users'),
+    LoggerModule,
     AuthModule,
     BlogModule,
     CommentModule,

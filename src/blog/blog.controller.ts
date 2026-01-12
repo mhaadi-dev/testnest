@@ -1,14 +1,4 @@
-import {
-  Controller,
-  Get,
-  Post,
-  Put,
-  Delete,
-  Body,
-  Param,
-  UseGuards,
-  Query,
-} from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Body, Param, UseGuards, Query } from '@nestjs/common';
 import { BlogService } from './blog.service';
 import { CreateBlogDto } from './dto/create-blog.dto';
 import { UpdateBlogDto } from './dto/update-blog.dto';
@@ -20,21 +10,12 @@ export class BlogController {
   constructor(private readonly blogService: BlogService) {}
   @Get()
   async getAllBlogs(@Query() blogQueryDto: BlogQueryDto) {
-    return this.blogService.getAllBlogs(
-      blogQueryDto,
-      blogQueryDto.includeComments === 'true',
-    );
+    return this.blogService.getAllBlogs(blogQueryDto, blogQueryDto.includeComments === 'true');
   }
 
   @Get(':id')
-  async getBlogById(
-    @Param('id') id: string,
-    @Query() blogQueryDto: BlogQueryDto,
-  ) {
-    return this.blogService.getBlogById(
-      id,
-      blogQueryDto.includeComments === 'true',
-    );
+  async getBlogById(@Param('id') id: string, @Query() blogQueryDto: BlogQueryDto) {
+    return this.blogService.getBlogById(id, blogQueryDto.includeComments === 'true');
   }
 
   @Post()
@@ -51,10 +32,7 @@ export class BlogController {
   @Put(':id')
   @UseGuards(AuthGuard, RolesGuard)
   @Roles(Role.ADMIN)
-  async updateBlog(
-    @Param('id') id: string,
-    @Body() updateBlogDto: UpdateBlogDto,
-  ) {
+  async updateBlog(@Param('id') id: string, @Body() updateBlogDto: UpdateBlogDto) {
     return this.blogService.updateBlog(id, updateBlogDto);
   }
 

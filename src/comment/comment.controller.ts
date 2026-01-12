@@ -1,14 +1,4 @@
-import {
-  Controller,
-  Get,
-  Post,
-  Put,
-  Delete,
-  Body,
-  Param,
-  UseGuards,
-  Query,
-} from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Body, Param, UseGuards, Query } from '@nestjs/common';
 import { CommentService } from './comment.service';
 import { CreateCommentDto } from './dto/create-comment.dto';
 import { UpdateCommentDto } from './dto/update-comment.dto';
@@ -26,19 +16,11 @@ export class CommentController {
     @CurrentUser('globalId') userId: string,
     @CurrentUser('email') userEmail: string,
   ) {
-    return this.commentService.createComment(
-      blogId,
-      createCommentDto,
-      userId,
-      userEmail,
-    );
+    return this.commentService.createComment(blogId, createCommentDto, userId, userEmail);
   }
 
   @Get('blog/:blogId')
-  async getCommentsByBlogId(
-    @Param('blogId') blogId: string,
-    @Query() paginationDto: PaginationDto,
-  ) {
+  async getCommentsByBlogId(@Param('blogId') blogId: string, @Query() paginationDto: PaginationDto) {
     return this.commentService.getCommentsByBlogId(blogId, paginationDto);
   }
 
@@ -69,10 +51,7 @@ export class CommentController {
 
   @Get('user/:userId')
   @UseGuards(AuthGuard)
-  async getCommentsByUserId(
-    @Param('userId') userId: string,
-    @Query() paginationDto: PaginationDto,
-  ) {
+  async getCommentsByUserId(@Param('userId') userId: string, @Query() paginationDto: PaginationDto) {
     return this.commentService.getCommentsByUserId(userId, paginationDto);
   }
 }

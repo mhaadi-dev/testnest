@@ -2,7 +2,7 @@ import { Injectable, NotFoundException, ForbiddenException, Inject, forwardRef }
 import { CreateCommentDto } from './dto/create-comment.dto';
 import { UpdateCommentDto } from './dto/update-comment.dto';
 import { BlogService } from '../blog/blog.service';
-import { PaginationDto } from '../common';
+import { PaginationDto, AppLoggerService } from '../common';
 import { CommentDao } from './dao/comment.dao';
 
 @Injectable()
@@ -11,22 +11,21 @@ export class CommentService {
     private commentDao: CommentDao,
     @Inject(forwardRef(() => BlogService))
     private blogService: BlogService,
+    private logger: AppLoggerService,
   ) {}
 
-  async createComment(
-    blogId: string,
-    createCommentDto: CreateCommentDto,
-    userId: string,
-    userEmail: string,
-  ) {
+  async createComment(blogId: string, createCommentDto: CreateCommentDto, userId: string, userEmail: string) {
+    this.logger.log(`Creating comment on blog ${blogId} by ${userEmail}`, 'CommentService');
     await this.blogService.getBlogById(blogId);
 
-    return this.commentDao.create({
+    const comment = await this.commentDao.create({
       blogId,
       userId,
       userEmail,
       commentText: createCommentDto.commentText,
     });
+    this.logger.log(`Comment created successfully: ${comment._id}`, 'CommentService');
+    return comment;
   }
 
   async getCommentsByBlogId(blogId: string, paginationDto: PaginationDto) {
@@ -56,11 +55,7 @@ export class CommentService {
     return comment;
   }
 
-  async updateComment(
-    id: string,
-    updateCommentDto: UpdateCommentDto,
-    userId: string,
-  ) {
+  async updateComment(id: string, updateCommentDto: UpdateCommentDto, userId: string) {
     const comment = await this.getCommentById(id);
 
     if (comment.userId !== userId) {

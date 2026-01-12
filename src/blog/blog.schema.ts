@@ -10,10 +10,10 @@ export class Blog extends Document {
   content: string;
 
   @Prop({ required: true })
-  authorId: string; 
+  authorId: string;
 
   @Prop({ required: true })
-  authorEmail: string; 
+  authorEmail: string;
 
   @Prop({ default: Date.now })
   createdAt: Date;

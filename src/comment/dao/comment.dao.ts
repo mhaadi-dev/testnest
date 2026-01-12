@@ -14,20 +14,11 @@ export class CommentDao {
   }
 
   async findByBlogId(blogId: string, skip: number, limit: number) {
-    return this.commentModel
-      .find({ blogId })
-      .skip(skip)
-      .limit(limit)
-      .sort({ createdAt: -1 })
-      .exec();
+    return this.commentModel.find({ blogId }).skip(skip).limit(limit).sort({ createdAt: -1 }).exec();
   }
 
   async findRecentByBlogId(blogId: string, limit: number) {
-    return this.commentModel
-      .find({ blogId })
-      .sort({ createdAt: -1 })
-      .limit(limit)
-      .exec();
+    return this.commentModel.find({ blogId }).sort({ createdAt: -1 }).limit(limit).exec();
   }
 
   async findById(id: string) {
@@ -43,12 +34,7 @@ export class CommentDao {
   }
 
   async findByUserId(userId: string, skip: number, limit: number) {
-    return this.commentModel
-      .find({ userId })
-      .skip(skip)
-      .limit(limit)
-      .sort({ createdAt: -1 })
-      .exec();
+    return this.commentModel.find({ userId }).skip(skip).limit(limit).sort({ createdAt: -1 }).exec();
   }
 
   async countByBlogId(blogId: string) {
